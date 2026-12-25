@@ -601,3 +601,45 @@ footer li {
     top: 31px;
   }
 }
+
+/* Custom Comment Box (Pengganti Disqus) */
+.comment-box {
+  background-color: rgba(255, 240, 245, 0.14);
+  border: 1px solid rgba(249, 213, 224, 0.45);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 20px rgba(90, 52, 68, 0.2);
+}
+
+.btn-comment {
+  background-color: var(--pink);
+  color: #ffffff;
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  padding: 0.6rem;
+  transition: all 0.3s ease;
+}
+
+.btn-comment:hover {
+  background-color: var(--pink-dark);
+  color: #ffffff;
+}
+
+.comment-item {
+  background-color: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 2px 8px rgba(90, 52, 68, 0.08);
+}
+
+.comment-avatar {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #e091aa, #c96e8b);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
