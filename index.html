@@ -650,64 +650,7 @@ Sebagai bentuk ungkapan syukur kepada Allah SWT atas kelahiran
       AOS.init();
     </script>
 
-    <!-- <script>
-  const commentForm = document.getElementById("custom-comment-form");
-  const commentList = document.getElementById("comment-list");
-  const commentCount = document.getElementById("comment-count");
 
-  // Ambil komentar tersimpan dari browser
-  let comments = JSON.parse(localStorage.getItem("ucapan_adelia")) || [];
-
-  function renderComments() {
-    commentList.innerHTML = "";
-    commentCount.innerText = comments.length;
-
-    comments.slice().reverse().forEach((item) => {
-      const initial = item.name.charAt(0).toUpperCase();
-      const card = document.createElement("div");
-      card.className = "comment-item mb-3 p-3 rounded-3";
-      card.innerHTML = `
-        <div class="d-flex align-items-start gap-3">
-          <div class="comment-avatar">${initial}</div>
-          <div class="flex-grow-1">
-            <div class="d-flex justify-content-between align-items-center mb-1">
-              <strong style="color: #5a3444">${item.name}</strong>
-              <small style="color: #8c6a77">${item.time}</small>
-            </div>
-            <p class="mb-0" style="color: #4a2e39">${item.text}</p>
-          </div>
-        </div>
-      `;
-      commentList.appendChild(card);
-    });
-  }
-
-  commentForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-    const name = document.getElementById("comment-name").value.trim();
-    const wa = document.getElementById("comment-wa").value.trim();
-    const text = document.getElementById("comment-text").value.trim();
-
-    if (!name || !wa || !text) return;
-
-    const now = new Date();
-    const time = now.toLocaleDateString("id-ID", {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-
-    comments.push({ name, wa, text, time });
-    localStorage.setItem("ucapan_adelia", JSON.stringify(comments));
-
-    commentForm.reset();
-    renderComments();
-  });
-
-  renderComments();
-</script> -->
 
     <script>
       const SCRIPT_URL =
@@ -842,6 +785,67 @@ Sebagai bentuk ungkapan syukur kepada Allah SWT atas kelahiran
     </script>
 
 
+    <!-- <script>
+  const commentForm = document.getElementById("custom-comment-form");
+  const commentList = document.getElementById("comment-list");
+  const commentCount = document.getElementById("comment-count");
+
+  // Ambil komentar tersimpan dari browser
+  let comments = JSON.parse(localStorage.getItem("ucapan_adelia")) || [];
+
+  function renderComments() {
+    commentList.innerHTML = "";
+    commentCount.innerText = comments.length;
+
+    comments.slice().reverse().forEach((item) => {
+      const initial = item.name.charAt(0).toUpperCase();
+      const card = document.createElement("div");
+      card.className = "comment-item mb-3 p-3 rounded-3";
+      card.innerHTML = `
+        <div class="d-flex align-items-start gap-3">
+          <div class="comment-avatar">${initial}</div>
+          <div class="flex-grow-1">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <strong style="color: #5a3444">${item.name}</strong>
+              <small style="color: #8c6a77">${item.time}</small>
+            </div>
+            <p class="mb-0" style="color: #4a2e39">${item.text}</p>
+          </div>
+        </div>
+      `;
+      commentList.appendChild(card);
+    });
+  }
+
+  commentForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const name = document.getElementById("comment-name").value.trim();
+    const wa = document.getElementById("comment-wa").value.trim();
+    const text = document.getElementById("comment-text").value.trim();
+
+    if (!name || !wa || !text) return;
+
+    const now = new Date();
+    const time = now.toLocaleDateString("id-ID", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+
+    comments.push({ name, wa, text, time });
+    localStorage.setItem("ucapan_adelia", JSON.stringify(comments));
+
+    commentForm.reset();
+    renderComments();
+  });
+
+  renderComments();
+</script> -->
+
+
+
 
 
     <script>
@@ -956,7 +960,7 @@ Sebagai bentuk ungkapan syukur kepada Allah SWT atas kelahiran
         });
       });
     </script>
-    <script>
+    <!-- <script>
       const urlParams = new URLSearchParams(window.location.search);
       const nama = urlParams.get("n") || "";
       const pronoun = urlParams.get("p") || "Bapak/Ibu/Saudara/i";
@@ -964,6 +968,6 @@ Sebagai bentuk ungkapan syukur kepada Allah SWT atas kelahiran
       namaContainer.innerText = `${pronoun} ${nama},`.replace(/ ,$/, ",");
 
       document.querySelector("#nama").value = nama;
-    </script>
+    </script> -->
   </body>
 </html>
