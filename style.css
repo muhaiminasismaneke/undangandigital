@@ -1,16 +1,24 @@
 @import url("https://fonts.googleapis.com/css2?family=Concert+One&family=Lobster&family=Reem+Kufi+Ink&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Concert+One&family=Dancing+Script:wght@400..700&family=Lobster&family=Reem+Kufi+Ink&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Concert+One&family=Cookie&family=Dancing+Script&family=Lobster&family=Pacifico&family=Reem+Kufi+Ink&display=swap");
+
 :root {
-  --pink: #00acff;
-  --bg: #0a0a0a;
-  --shadow: 0 2px 2px rgb(0 0 0 / 0.5);
+  --pink: #d9829d;        /* Dusty Rose elegan */
+  --pink-dark: #b5607c;   /* Rose lebih tua untuk efek hover */
+  --pink-soft: #f9e6ec;   /* Blush lembut */
+  --bg: #5a3444;          /* Deep Mauve Plum (pengganti hitam pekat agar tetap hangat & feminin) */
+  --bg-light: #fff7f9;    /* Warm Cream Blush */
+  --text-dark: #4a2e39;   /* Cokelat plum lembut untuk teks */
+  --gold: #c9a27e;        /* Aksen Rose Gold */
+  --shadow: 0 4px 12px rgba(90, 52, 68, 0.18);
+  --text-shadow: 0 2px 6px rgba(90, 52, 68, 0.35);
 }
 
 body {
   font-size: 1.2rem;
   font-family: "Work Sans", sans-serif;
-  /* min-height: 4000px; */
+  color: var(--text-dark);
+  background-color: var(--bg-light);
 }
 
 .hero::before {
@@ -20,12 +28,13 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  background-image: url(img/bg-aqiqah.jpg);
+  background:
+    linear-gradient(rgba(90, 52, 68, 0.35), rgba(217, 130, 157, 0.45)),
+    url(img/bg-aqiqah.jpg);
   background-size: cover;
   background-position: center;
   z-index: -1;
-  filter: grayscale(50%) blur(2px);
-  opacity: 60%;
+  filter: blur(2px);
 }
 
 .hero {
@@ -34,14 +43,16 @@ body {
 }
 
 .hero h1,
+.hero h3,
 .hero h4,
 .hero p {
-  text-shadow: var(--shadow);
+  text-shadow: var(--text-shadow);
 }
 
 .hero h1 {
   font-family: "Cookie", cursive;
   font-size: 6rem;
+  color: #fff0f5 !important;
 }
 
 .hero h4 {
@@ -53,23 +64,32 @@ body {
 }
 
 .hero a {
-  color: var(--pink);
-  background-color: white;
+  color: var(--pink-dark);
+  background-color: #ffffff;
   box-shadow: var(--shadow);
+  border-radius: 50px;
+  padding: 0.7rem 2.2rem;
+  font-weight: 600;
+  border: 2px solid #ffffff;
+  transition: all 0.3s ease;
 }
 
 .hero a:hover {
   background-color: var(--pink);
-  color: white;
+  border-color: var(--pink);
+  color: #ffffff;
+  transform: translateY(-2px);
 }
 
 .mynavbar {
-  background-color: rgba(255, 255, 255, 0.3) !important;
-  backdrop-filter: blur(4px);
+  background-color: rgba(255, 247, 249, 0.85) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(217, 130, 157, 0.25);
 }
 
 .mynavbar .offcanvas {
   height: 100vh;
+  background-color: var(--bg-light);
 }
 
 .mynavbar .navbar-brand,
@@ -77,56 +97,76 @@ body {
   font-family: "Sacramento", cursive;
   font-size: 3.2rem;
   font-weight: bold;
+  color: var(--pink-dark);
 }
 
 .mynavbar .nav-link {
   text-transform: uppercase;
+  color: var(--text-dark);
+  transition: color 0.3s ease;
+}
+
+.mynavbar .nav-link:hover {
+  color: var(--pink);
 }
 
 .home {
-  background-image: url(img/bg-hero.jpg);
+  background:
+    linear-gradient(rgba(255, 247, 249, 0.88), rgba(249, 230, 236, 0.92)),
+    url(img/bg-hero.jpg);
   background-size: cover;
   background-position: center;
   min-height: 100vh;
   margin-top: -6rem;
   padding-top: 10rem;
   padding-bottom: 7rem;
+  color: var(--text-dark);
 }
 
-#gallery {
-  background-image: url(img/bg-hero.jpg);
-  background-position: center;
-  background-size: cover;
-}
+#gallery,
 #gifts {
-  background-image: url(img/bg-hero.jpg);
+  background:
+    linear-gradient(rgba(255, 247, 249, 0.9), rgba(249, 230, 236, 0.92)),
+    url(img/bg-hero.jpg);
   background-position: center;
   background-size: cover;
 }
+
 .home h2,
 .info h2,
 .story h2,
 .gallery h2,
 .rsvp h2,
 .gifts h2 {
-  color: var(--pink);
+  color: var(--pink-dark);
   font-family: "Sacramento";
   font-size: 5rem;
   font-weight: bold;
 }
 
+.info h2,
+.rsvp h2 {
+  color: #f9d5e0; /* Pink pastel terang agar kontras di latar gelap */
+}
+
 .home h1 {
   font-family: "Cookie";
+  color: var(--pink-dark);
 }
+
 .home h3 {
-  color: #444;
+  color: var(--text-dark);
   font-size: 1.5rem;
   margin-bottom: 1rem;
 }
 
+.home h4 {
+  color: var(--text-dark);
+}
+
 .home p {
   font-size: 1.1rem;
-  color: #666;
+  color: #6b4c57;
 }
 
 .home .couple {
@@ -149,7 +189,7 @@ body {
   background-color: white;
   display: flex;
   border-radius: 50%;
-  box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 5px rgba(90, 52, 68, 0.3);
   position: absolute;
   left: 50%;
   transform: translateX(-50%) translateY(65px);
@@ -161,8 +201,8 @@ body {
 }
 
 .info {
-  background-color: var(--bg);
-  color: white;
+  background: linear-gradient(135deg, #5a3444 0%, #7d4a5e 100%);
+  color: #fff6f8;
   padding-top: 10rem;
   padding-bottom: 8rem;
 }
@@ -177,15 +217,19 @@ body {
 }
 
 .info .card {
-  background-color: rgba(255, 255, 255, 0.2) !important;
-  color: white !important;
-  border: 1px solid #999;
+  background-color: rgba(255, 240, 245, 0.14) !important;
+  color: #fff6f8 !important;
+  border: 1px solid rgba(249, 213, 224, 0.45);
+  border-radius: 16px;
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow);
 }
 
 .info .card-header {
-  border-bottom: 1px solid #999;
+  border-bottom: 1px solid rgba(249, 213, 224, 0.35);
   text-transform: uppercase;
-  letter-spacing: 0.1rem;
+  letter-spacing: 0.12rem;
+  color: #ffdce7;
 }
 
 .info .card-body {
@@ -193,9 +237,25 @@ body {
 }
 
 .info .card-footer {
-  border-top: 1px solid #999;
+  border-top: 1px solid rgba(249, 213, 224, 0.35);
   font-size: 0.9rem;
   font-weight: 300;
+  color: #ffe8ef;
+}
+
+.info .btn-light {
+  background-color: #fff0f5;
+  color: var(--bg);
+  border: none;
+  border-radius: 50px;
+  padding: 0.5rem 1.8rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.info .btn-light:hover {
+  background-color: var(--pink);
+  color: #ffffff;
 }
 
 .story,
@@ -210,11 +270,27 @@ body {
 .gallery span,
 .gifts span {
   text-transform: uppercase;
-  color: #666;
+  color: var(--pink-dark);
   font-size: 0.9rem;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
   display: block;
   margin-bottom: 1rem;
+}
+
+.gifts .list-group-item {
+  background-color: #ffffff;
+  border: 1px solid rgba(217, 130, 157, 0.35);
+  border-radius: 14px !important;
+  margin-bottom: 0.75rem;
+  color: var(--text-dark);
+  box-shadow: 0 4px 10px rgba(90, 52, 68, 0.06);
+}
+
+.gifts h5 {
+  color: var(--pink-dark);
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 0.8rem;
 }
 
 .story p,
@@ -238,7 +314,7 @@ body {
   bottom: 0;
   position: absolute;
   width: 1px;
-  background-color: #ccc;
+  background-color: rgba(217, 130, 157, 0.5);
   left: 50%;
 }
 
@@ -260,7 +336,7 @@ body {
 .timeline li .timeline-image {
   width: 160px;
   height: 160px;
-  background-color: #ccc;
+  background-color: var(--pink-soft);
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
@@ -268,15 +344,16 @@ body {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+  border: 3px solid var(--pink);
 }
 
 .timeline li .timeline-panel {
   width: 40%;
   float: left;
-  border: 1px solid #ccc;
+  border: 1px solid rgba(217, 130, 157, 0.4);
   padding: 2rem;
   position: relative;
-  border-radius: 8px;
+  border-radius: 12px;
   background-color: #fff;
 }
 
@@ -285,8 +362,8 @@ body {
   display: inline-block;
   position: absolute;
   border-top: 15px solid transparent;
-  border-left: 15px solid #ccc;
-  border-right: 0 solid #ccc;
+  border-left: 15px solid rgba(217, 130, 157, 0.4);
+  border-right: 0 solid rgba(217, 130, 157, 0.4);
   border-bottom: 15px solid transparent;
   top: 80px;
   right: -15px;
@@ -323,11 +400,12 @@ body {
 }
 
 .gallery {
-  background-color: #f5f5f5;
+  background-color: var(--bg-light);
 }
 
 .rsvp {
-  background-color: var(--bg);
+  background: linear-gradient(135deg, #5a3444 0%, #7d4a5e 100%);
+  color: #fff6f8;
 }
 
 .rsvp h2 {
@@ -335,33 +413,45 @@ body {
 }
 
 .rsvp p {
-  color: white;
+  color: #fff0f5;
 }
 
 .rsvp form label {
-  color: white;
+  color: #ffe4ec;
+}
+
+.rsvp .form-control,
+.rsvp .form-select {
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--pink);
+  border-radius: 10px;
+  color: var(--text-dark);
 }
 
 .rsvp button {
   background-color: var(--pink);
   color: white;
   border: 1px solid var(--pink);
+  border-radius: 50px;
+  padding: 0.5rem 2.5rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
 }
 
 .rsvp button:hover {
-  background-color: white;
-  color: var(--pink);
-  border: 1px solid white;
+  background-color: #fff0f5;
+  color: var(--bg);
+  border: 1px solid #fff0f5;
 }
 
 footer {
   padding: 3rem;
-  background-color: var(--pink);
+  background-color: var(--pink-dark);
   color: white;
 }
 
 footer a {
-  color: var(--bg);
+  color: #ffe4ec;
   font-weight: bold;
   text-decoration: none;
 }
@@ -384,8 +474,8 @@ footer li {
   bottom: 2.5rem;
   right: 2rem;
   cursor: pointer;
-  color: white;
-  opacity: 0.5;
+  color: #ffffff;
+  opacity: 0.75;
   mix-blend-mode: difference;
   animation: rotating 4s linear infinite;
   transform-origin: center;
